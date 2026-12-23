@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
-<title>うねれ！イワシの大群</title>
-<meta name="description" content="数百ぴきの群れの先頭になって海を旅する3Dゲーム。おすとギュッと細く、はなすとパッと広がる。すき間を抜け、サメをすりぬけ、最後は群れが竜になる。スマホ・タブレット・PC向け、1回約4分。">
+<title>イワシの大群</title>
+<meta name="description" content="数百ぴきの群れの先頭になって海を旅する3Dゲーム。指を止めるとじわっと集まり、円を描くとトルネード。鳥の急降下やサメの追いかけっこをかわし、最後は群れが竜になる。スマホ・タブレット・PC向け、1回約4分。">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b4664"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
-<meta property="og:title" content="うねれ！イワシの大群"><meta property="og:description" content="群れの先頭になって、海の底から空まで泳ぐ3Dゲーム"><meta property="og:image" content="https://sorafjah.github.io/mure/ogp.jpg"><meta property="og:url" content="https://sorafjah.github.io/mure/"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="イワシの大群"><meta property="og:description" content="群れの先頭になって、海の底から空まで泳ぐ3Dゲーム"><meta property="og:image" content="https://sorafjah.github.io/mure/ogp.jpg"><meta property="og:url" content="https://sorafjah.github.io/mure/"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap"><link rel="stylesheet" href="style.css"><link rel="modulepreload" href="lib/three.module.min.js">
 </head><body data-mode="load">
 <canvas id="c"></canvas><div id="vg"></div><div id="fl"></div>
@@ -14,13 +14,15 @@
  <button id="pz" aria-label="とめる"><svg viewBox="0 0 24 24"><path d="M7 5v14M17 5v14" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button>
  <div id="prog"><div id="bar"></div><div id="dots"></div></div>
  <div id="sct"><span></span><b></b></div><div id="tip"></div>
+ <button id="tor" aria-label="トルネード"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M3 5h18M5 9.500h13M8 14h9M9 18h5M11 22h2"/></svg><small>うず</small></button>
 </div>
 <div id="say"><div id="sayT"></div><div id="sayS"></div></div>
-<section id="title"><h1><span>うねれ！</span><span>イワシの大群</span></h1><div class="ft"><p id="best"></p><button id="go" class="big">およぎだす</button><div class="row"><button id="hw" class="sub">あそびかた</button><button class="sub snd">音 オン</button></div></div></section>
+<section id="title"><h1><span>イワシの</span><span>大群</span></h1><div class="ft"><p id="best"></p><button id="go" class="big">およぎだす</button><div class="row"><button id="hw" class="sub">あそびかた</button><button class="sub snd">音 オン</button></div></div></section>
 <section id="how" class="scroll"><h2>あそびかた</h2><div class="cards">
- <div class="card"><canvas></canvas><div><h3>うごかす</h3><p>ゆびを 画面で すべらせると、群れが ついてくる</p></div></div>
- <div class="card"><canvas></canvas><div><h3>おすと ギュッ<br>はなすと パッ</h3><p>細くなって すき間を ぬけ、広がって 仲間を ふやす</p></div></div>
- <div class="card"><canvas></canvas><div><h3>サメは すりぬけ</h3><p>輪が かさなって 金色に なったら、パッと はなす</p></div></div></div>
+ <div class="card"><canvas></canvas><div><h3>なぞって およぐ</h3><p>ゆびを すべらせると、群れが ひろがって ついてくる。仲間も ふえる</p></div></div>
+ <div class="card"><canvas></canvas><div><h3>とめると ギュッ</h3><p>ゆびを 置いたまま 止めると、じわっと 集まる。すき間は これで ぬける</p></div></div>
+ <div class="card"><canvas></canvas><div><h3>円で トルネード</h3><p>ぐるっと 円を かくと うずになる。敵を はじき、仲間を すいよせる</p></div></div>
+ <div class="card"><canvas></canvas><div><h3>あぶないときは</h3><p>鳥の 輪からは にげる。サメは 輪が 金色に なったら はなす</p></div></div></div>
  <button id="hs" class="big">いこう</button></section>
 <section id="pause"><h2>ひとやすみ</h2><button id="re" class="big">つづける</button><div class="row"><button id="qt" class="sub">タイトルへ</button><button class="sub snd">音 オン</button></div></section>
 <section id="result"><div class="rk"><h2 id="rt"></h2><p id="rd"></p></div><div class="ft"><p class="tot"><b id="rn">0</b>ひきの 群れ</p><p id="rx"></p><ul id="rs"></ul><button id="ag" class="big">もういちど</button><button id="ho" class="sub">タイトルへ</button></div></section>

@@ -65,6 +65,13 @@ export function whale(){const bk=[.12,.18,.25],be=[.82,.87,.9];const col=(k,s,c,
  for(const s of[-1,1]){gs.push(fin([s*2.1,-.7,3.4],[s*2,-.8,1.7],[s*7,-1.9,-2.2],[s*6.8,-1.9,-2.8],.22,(k,u)=>k>.3+.2*Math.sin(u*9)?[.75,.8,.84]:[.2,.27,.34],14,6,1));gs.push(ball(.14,s*1.95,.15,5.1,[.02,.02,.03]));gs.push(ball(.2,s*1.9,.15,5.1,[.3,.35,.4]));gs.push(fin([s*.05,.15,-9.9],[s*.05,.15,-11.2],[s*3.3,.2,-12.6],[s*3.1,.2,-13],.13,()=>[.1,.15,.2],10,5,.9))}
  for(let i=0;i<14;i++)gs.push(ball(.09+rnd()*.05,(rnd()-.5)*1.4*(1-i/20),.85+.0*i,9.4-i*.32,[.3,.36,.4],undefined,6,5));gs.push(fin([0,1.65,-3.2],[0,1.4,-4.6],[0,2.25,-4.4],[0,2.1,-4.8],.12,()=>[.13,.19,.26],5,4));
  return creature(gs,{amp:1.3,k:.2,w:1.6,start:3,len:13,vert:1,hinge:[-.1,1.8],spots:.07,spec:.25,rim:.5})}
+// カツオドリ（頭が+z）。つばさは たたんだり ひろげたり できる
+export function bird(){const W=[.96,.97,.98],K=[.07,.08,.1],Y=[.98,.84,.45];
+ const mat=seaMat({side:T.DoubleSide,spec:.2,rim:.6,frag:`em+=b*.22;`,near:[2,6]});
+ const body=merge([loft([{z:1.9,y:0,w:.02,t:.02,b:.02},{z:1.35,y:0,w:.1,t:.09,b:.07},{z:1.05,y:.03,w:.22,t:.22,b:.2},{z:.65,y:0,w:.18,t:.18,b:.17},{z:0,y:0,w:.34,t:.3,b:.32},{z:-.8,y:0,w:.2,t:.18,b:.18},{z:-1.6,y:.02,w:.03,t:.04,b:.03}],20,10,(k,s,c,z)=>z>1.35?[.5,.6,.68]:z>.75&&s>-.3?Y:W),
+  fin([0,.02,-1.2],[0,.02,-1.6],[.45,.02,-2.1],[.2,.02,-2.2],.02,()=>W,3,2),fin([0,.02,-1.2],[0,.02,-1.6],[-.45,.02,-2.1],[-.2,.02,-2.2],.02,()=>W,3,2),ball(.05,.17,.1,1.15,[0,0,0],undefined,6,4),ball(.05,-.17,.1,1.15,[0,0,0],undefined,6,4)]);
+ const o=new T.Group(),b=new T.Mesh(body,mat);b.frustumCulled=false;o.add(b);const wings=[-1,1].map(s=>{const g=fin([s*.2,.06,.55],[s*.2,.06,-.45],[s*3,.1,-.5],[s*2.9,.1,-.9],.06,u=>u>.68?K:W,10,4,.35);const m=new T.Mesh(g,mat);m.frustumCulled=false;o.add(m);return m});
+ o.pose=(t,fold)=>{wings.forEach((w,i)=>{const s=i?1:-1;w.rotation.set(0,s*fold*1.25,s*(Math.sin(t*11)*.5*(1-fold)-fold*.1))})};return o}
 export function jelly(){const p=[],c=[],ix=[];const M=9,R=18;for(let i=0;i<=M;i++){const a=i/M*1.75;for(let j=0;j<R;j++){const b=j/R*6.2832,r=Math.sin(a)*(1+.05*Math.cos(b*8)*ss(.5,1,i/M));p.push(Math.cos(b)*r,Math.cos(a)*.8,Math.sin(b)*r);c.push(1,i/M,0)}}for(let i=0;i<M;i++)for(let j=0;j<R;j++){const a=i*R+j,b=i*R+(j+1)%R;ix.push(a,b,a+R,b,b+R,a+R)}
  const gs=[geo(p,c,ix)];for(let i=0;i<12;i++){const a=i/12*6.28,r=i%3?.85:.35,q=[],l=i%3?3.4:2.4,w=i%3?.022:.09;for(let k=0;k<=9;k++)q.push([Math.cos(a)*r*(1-k*.03),-k/9*l-.05,Math.sin(a)*r*(1-k*.03)]);gs.push(tube(q,q.map((_,k)=>w*(1-k*.08)),4,k=>[.3,1,k]))}
  return merge(gs)}

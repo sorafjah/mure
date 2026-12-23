@@ -11,7 +11,7 @@ vec3 seaCol(vec3 d){float y=d.y;vec3 c=mix(uDeep,uMid,smoothstep(-.75,.08,y));c=
 vec3 skyCol(vec3 d){float y=max(d.y,0.);vec3 c=mix(vec3(1.,.74,.45),vec3(.96,.5,.42),smoothstep(0.,.16,y));c=mix(c,vec3(.36,.36,.62),smoothstep(.1,.55,y));c=mix(c,vec3(.13,.2,.45),smoothstep(.45,1.,y));float s=max(dot(d,normalize(vec3(.12,.13,-1.))),0.);return c+vec3(1.,.62,.28)*(pow(s,7.)*.45+pow(s,90.)*.7+smoothstep(.9985,.9992,s)*1.2);}
 float caus(vec2 p){float a=texture2D(uCt,p*.055+vec2(uT*.018,uT*.011)).r,b=texture2D(uCt,p*.043-vec2(uT*.014,-uT*.02)+.37).r;return min(a,b);}
 vec3 fogIt(vec3 c,vec3 w){vec3 q=w-cameraPosition;float d=length(q);if(uAir>.5){return mix(c,skyCol(q/d),1.-exp(-d*.004));}float f=1.-exp(-pow(d*uFog,1.45));return mix(c,seaCol(q/d),f);}
-vec3 bendIt(vec3 w){float z=min(w.z+4.,0.);w.xy+=uBend*z*z*.001;return w;}
+vec3 bendIt(vec3 w){float z=max(min(w.z+4.,0.),-125.);w.xy+=uBend*z*z*.001;return w;}
 `;
 // ゆらめく光の網もよう（くりかえせる絵を起動時に作る）
 export function makeCaustic(){const n=256,k=30,P=[];let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<k;i++)P.push([r(),r()]);
